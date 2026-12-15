@@ -294,9 +294,9 @@ def app():
         'Low', 'Medium', 'Low', 'Medium'
         ],
         'Promotion Name': [
-        'Winter Sale', 'No Promotion', 'No Promotion', 'Republic Day Offer', 
+        'Winter Collection', 'No Promotion', 'No Promotion', 'Republic Day Offer', 
         'No Promotion', 'Holi Festival Discount', 'No Promotion', 'No Promotion', 
-        'Eid Celebration Discount', 'Independence Day Sale', 'No Promotion', 
+        'Eid Celebration Discount', 'Independence Day Collection', 'No Promotion', 
         'No Promotion', 'Ganesh Chaturthi Promo', 'No Promotion', 
         'Onam Special Offer', 'No Promotion', 'Navratri Special', 
         'Diwali Discount', 'No Promotion', 'Christmas Bonanza'
@@ -348,7 +348,7 @@ def app():
     'Age': [28, 34, 22, 45, 30],
     'Gender': ['Female', 'Male', 'Male', 'Male', 'Female'],
     'Location': ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix'],
-    'Purchase History': ['Electronics', 'Clothing', 'Books', 'Grocery', 'Sports'],
+    'Transfusion History': ['Electronics', 'Clothing', 'Books', 'Grocery', 'Sports'],
     'Preferred Holidays': [
         'New Year', 'Christmas', 'Diwali', 
         'Independence Day', 'Lohri'
@@ -380,9 +380,9 @@ def app():
         st.markdown("<br>" * 2, unsafe_allow_html=True)
     
     # User-side data upload (shopkeepers, retailers, etc.)
-    st.subheader("Upload Sales Data (Max 5 CSV/XLSX files)")
+    st.subheader("Upload Collections Data (Max 5 CSV/XLSX files)")
     uploaded_files = st.file_uploader("Upload datasets (CSV/XLSX)", type=["csv", "xlsx"], accept_multiple_files=True)
-    st.markdown("<p style='font-family: Arial; font-size: 18px; color: tomato; text-align: center'>[NOTE]: The  uploaded  dataset/s  must  contain  'Sales  related column'  and  'Date  related  column'</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-family: Arial; font-size: 18px; color: tomato; text-align: center'>[NOTE]: The  uploaded  dataset/s  must  contain  'Collections  related column'  and  'Date  related  column'</p>", unsafe_allow_html=True)
     
     if uploaded_files:
         if len(uploaded_files) > 5:
@@ -431,7 +431,7 @@ def app():
 
             if evaluate_button or st.session_state.evaluated:
                 st.session_state.evaluated = True
-                st.write("Performing Inventory Optimization and Sales Prediction...")  
+                st.write("Performing Inventory Optimization and Collections Prediction...")  
 
                 tab1, tab2, tab3, tab4, tab5 = st.tabs(["Dataset 1", "Dataset 2", "Dataset 3", "Dataset 4", "Dataset 5"])
                 datasets_list = list(datasets.items())
@@ -444,42 +444,42 @@ def app():
                         st.subheader("Inventory Optimization")
                         safety_stock_level = st.slider("Select Safety Stock Level", min_value=100, max_value=1000, value=300, key=f"safety_stock_{name}")
                         lead_time = 7
-                        possible_sales_columns = [
-                            # General Sales and Quantity Terms
-                            'Sales', 'sales', 'SalesQuantity', 'salesquantity', 'quantity_sold', 'QuantitySold', 'quantitysold', 'ProjectedSales', 'projected_sales',
-                            'TotalSales', 'totalsales', 'TotalQuantity', 'totalquantity', 'Quantity', 'quantity', 'ExpectedSales', 'expected_sales', 'HistoricalSales', 'historical_sales',
+                        possible_Collections_columns = [
+                            # General Collections and Quantity Terms
+                            'Collections', 'Collections', 'CollectionsQuantity', 'Collectionsquantity', 'quantity_sold', 'QuantitySold', 'quantitysold', 'ProjectedCollections', 'projected_Collections',
+                            'TotalCollections', 'totalCollections', 'TotalQuantity', 'totalquantity', 'Quantity', 'quantity', 'ExpectedCollections', 'expected_Collections', 'HistoricalCollections', 'historical_Collections',
 
-                            # Sales Revenue and Units Sold Terms
-                            'Revenue', 'revenue', 'SalesRevenue', 'salesrevenue', 'GrossSales', 'grosssales', 'NetSales', 'netsales',
+                            # Collections Revenue and Units Sold Terms
+                            'Revenue', 'revenue', 'CollectionsRevenue', 'Collectionsrevenue', 'GrossCollections', 'grossCollections', 'NetCollections', 'netCollections',
                             'UnitsSold', 'unitssold', 'ItemsSold', 'itemssold', 'VolumeSold', 'volumesold',
                             
                             # Demand Forecast Terms
-                            'DemandForecast', 'demandforecast', 'SalesForecast', 'salesforecast', 'ForecastQuantity', 'forecastquantity',
-                            'ForecastSales', 'forecastsales', 'PredictedSales', 'predictedsales', 'ProjectedDemand', 'projecteddemand',
+                            'DemandForecast', 'demandforecast', 'CollectionsForecast', 'Collectionsforecast', 'ForecastQuantity', 'forecastquantity',
+                            'ForecastCollections', 'forecastCollections', 'PredictedCollections', 'predictedCollections', 'ProjectedDemand', 'projecteddemand',
                             'ExpectedDemand', 'expecteddemand', 'FutureDemand', 'futuredemand', 'ForecastedDemand', 'forecasted_demand',
 
                             # Supply Chain and Order Terms
                             'OrderQuantity', 'orderquantity', 'ReorderQuantity', 'reorder_quantity', 'Backorder', 'backorder', 'OnOrder', 'onorder', 'PendingOrders', 'pendingorders',
                             'ReplenishmentQuantity', 'replenishmentquantity', 'FulfilledOrders', 'fulfilledorders', 'ShippedQuantity', 'shippedquantity',
-                            'OrderFulfillment', 'orderfulfillment', 'StockQuantity', 'stockquantity', 'PurchaseQuantity', 'purchase_quantity',
+                            'OrderFulfillment', 'orderfulfillment', 'StockQuantity', 'stockquantity', 'TransfusionQuantity', 'Transfusion_quantity',
 
                             # Specific Business Terms
-                            'RetailSales', 'retailsales', 'WholesaleSales', 'wholesalesales', 'DistributorSales', 'distributorsales',
-                            'DealerSales', 'dealersales', 'ShopkeeperSales', 'shopkeepersales', 'ManufacturerSales', 'manufacturersales',
+                            'RetailCollections', 'retailCollections', 'WholeCollectionCollections', 'wholeCollectionCollections', 'DistributorCollections', 'distributorCollections',
+                            'DealerCollections', 'dealerCollections', 'ShopkeeperCollections', 'shopkeeperCollections', 'ManufacturerCollections', 'manufacturerCollections',
     
                             # Other Possible Terms Related to Inventory and Demand
-                            'Dollars', 'dollars', 'Profit', 'profit', 'Rupees', 'rupees', 'Amount', 'amount', 'Demand', 'demand', 'DemandQuantity', 'demandquantity', 'Supply', 'supply', 'SalesVolume', 'salesvolume', 'MarketDemand', 'marketdemand',
+                            'Dollars', 'dollars', 'Profit', 'profit', 'Rupees', 'rupees', 'Amount', 'amount', 'Demand', 'demand', 'DemandQuantity', 'demandquantity', 'Supply', 'supply', 'CollectionsVolume', 'Collectionsvolume', 'MarketDemand', 'marketdemand',
                             'SeasonalDemand', 'seasonaldemand', 'PatientOrders', 'Patientorders', 'OrderVolume', 'ordervolume',
-                            'OrderDemand', 'orderdemand', 'SalesTarget', 'salestarget', 'SalesVolume', 'salesvolume', 'InventoryLevel', 'inventory_level', 'StockLevel', 'stock_level', 'Backlog', 'backlog',                 
+                            'OrderDemand', 'orderdemand', 'CollectionsTarget', 'Collectionstarget', 'CollectionsVolume', 'Collectionsvolume', 'InventoryLevel', 'inventory_level', 'StockLevel', 'stock_level', 'Backlog', 'backlog',                 
                         ]
-                        sales_column = next((col for col in possible_sales_columns if col in dataset.columns), None)
+                        Collections_column = next((col for col in possible_Collections_columns if col in dataset.columns), None)
 
-                        if sales_column:
-                            dataset.rename(columns={sales_column: 'Sales'}, inplace=True)
-                            dataset['Reorder Level'] = np.where(dataset['Sales'] < safety_stock_level, "Reorder", "Sufficient")
+                        if Collections_column:
+                            dataset.rename(columns={Collections_column: 'Collections'}, inplace=True)
+                            dataset['Reorder Level'] = np.where(dataset['Collections'] < safety_stock_level, "Reorder", "Sufficient")
             
                             st.write(f"Reorder Level for {name}:")
-                            st.write(dataset[['Sales', 'Reorder Level']].head())
+                            st.write(dataset[['Collections', 'Reorder Level']].head())
             
                             # Inventory Optimization Models (Before Date Processing)
                             st.write(f"Safety Stock Level selected: {safety_stock_level}")
@@ -487,9 +487,9 @@ def app():
                             selectbox_key = f"selectbox_model_{name}"
                             selected_model = st.selectbox("Select Model for Inventory Optimization", options=["Random Forest", "ARIMA"], index=0, key=selectbox_key)
                             if selected_model == "Random Forest":
-                                if 'Sales' in dataset.columns:
+                                if 'Collections' in dataset.columns:
                                     X = dataset.index.to_frame(name='Day')  # Use index as feature for simple prediction
-                                    y = dataset['Sales']
+                                    y = dataset['Collections']
                                     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
                     
                                     # Random Forest Model
@@ -497,9 +497,9 @@ def app():
                                     rf_model.fit(X_train, y_train)
                     
                                     # Predict over lead time to estimate Reorder Point
-                                    lead_time_sales_rf = rf_model.predict([[i] for i in range(1, lead_time + 1)])
-                                    avg_forecast_rf = lead_time_sales_rf.mean()
-                                    safety_stock_rf = 1.65 * (dataset['Sales'].std() * np.sqrt(lead_time))
+                                    lead_time_Collections_rf = rf_model.predict([[i] for i in range(1, lead_time + 1)])
+                                    avg_forecast_rf = lead_time_Collections_rf.mean()
+                                    safety_stock_rf = 1.65 * (dataset['Collections'].std() * np.sqrt(lead_time))
                                     reorder_point_rf = avg_forecast_rf + safety_stock_rf
 
                                     st.subheader(f"Random Forest Recommended Reorder Point for {name}")
@@ -508,7 +508,7 @@ def app():
                     
                             elif selected_model == "ARIMA":
                                 try:
-                                    arima_model = ARIMA(dataset['Sales'], order=(5, 1, 0))  # Adjust (p, d, q) as needed
+                                    arima_model = ARIMA(dataset['Collections'], order=(5, 1, 0))  # Adjust (p, d, q) as needed
                                     arima_results = arima_model.fit()
                     
                                     # Calculate Safety Stock for lead time with ARIMA forecast variability
@@ -525,7 +525,7 @@ def app():
                                     st.error(e)
         
                         else:
-                            st.warning(f"Sales column not found in the dataset {name}. Please upload a dataset that contains sales column.")
+                            st.warning(f"Collections column not found in the dataset {name}. Please upload a dataset that contains Collections column.")
                             
                         st.markdown("<br>", unsafe_allow_html=True)    
                         # Ensure dataset has been loaded
@@ -533,8 +533,8 @@ def app():
                             possible_date_columns = [
                             'date', 'datetime', 'timestamp', 'time', 
                             'order date', 'Order Date', 'Order_Date', 
-                            'purchasedate', 'PurchaseDate', 'purchase date', 'Purchase Date', 
-                            'sale date', 'Sale Date', 
+                            'Transfusiondate', 'TransfusionDate', 'Transfusion date', 'Transfusion Date', 
+                            'Collection date', 'Collection Date', 
                             'transaction date', 'Transaction Date', 
                             'ship date', 'Ship Date', 
                             'invoice date', 'Invoice Date',
@@ -542,18 +542,18 @@ def app():
                             'payment date', 'Payment Date', 
                             'dispatch date', 'Dispatch Date', 
                             'delivery date', 'Delivery Date', 
-                            'saledate', 'SaleDate', 'sale date', 'Sale Date', 
-                            'date of sale', 'Date Of Sale', 
+                            'Collectiondate', 'CollectionDate', 'Collection date', 'Collection Date', 
+                            'date of Collection', 'Date Of Collection', 
                             'sold date', 'Sold Date', 
                             'event date', 'Event Date', 
                             'start date', 'Start Date', 
                             'end date', 'End Date', 
                             'close date', 'Close Date',
-                            'salesdate', 'SalesDate' 
+                            'Collectionsdate', 'CollectionsDate' 
                             'registration date', 'Registration Date', 
                             'signup date', 'Signup Date', 
                             'login date', 'Login Date', 
-                            'last purchase date', 'Last Purchase Date', 
+                            'last Transfusion date', 'Last Transfusion Date', 
                             'last login date', 'Last Login Date', 
                             'fiscal year', 'Fiscal Year', 
                             'reporting date', 'Reporting Date', 
@@ -586,15 +586,15 @@ def app():
                                     st.success(f"Successfully processed the dataset with {date_column} as the date-related column.")
                                     st.write(dataset[['DayOfYear', date_column]].head())
                                     st.markdown("<br>" * 1, unsafe_allow_html=True)
-                                # Sales Prediction
-                                if 'Sales' in dataset.columns:
+                                # Collections Prediction
+                                if 'Collections' in dataset.columns:
                                     X = dataset[['DayOfYear']]
-                                    y = dataset['Sales']
+                                    y = dataset['Collections']
                                     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42) # Optional: Debugging check
 
                                     with current_tab:
                                         name = f"Dataset {index + 1}"
-                                        st.subheader(f"Sales prediction for {name}")
+                                        st.subheader(f"Collections prediction for {name}")
                                         
                                         selected_model = st.selectbox(
                                             f"Choose a forecasting model for {name}:", ["None", "Linear Regression", "Random Forest", "ARIMA", "LSTM (Long-Short-Term-Memory)"],
@@ -615,12 +615,12 @@ def app():
                                                 y_pred_rescaled = y_pred  
 
                                                 # Linear Regression specific recommendation
-                                                st.subheader("Sales Recommendations")
+                                                st.subheader("Collections Recommendations")
                                                 st.write(f"Model: {selected_model}")
                                                 st.write("""
-                                                    Recommendation:  Linear regression suggests that the sales trend is relatively stable. 
-                                                    Based on this model, consider using previous sales data to project inventory needs 
-                                                    for the future. Adjust inventory based on seasonal sales patterns.
+                                                    Recommendation:  Linear regression suggests that the Collections trend is relatively stable. 
+                                                    Based on this model, consider using previous Collections data to project inventory needs 
+                                                    for the future. Adjust inventory based on seasonal Collections patterns.
                                                 """)
 
                                             elif selected_model == "Random Forest":
@@ -629,35 +629,35 @@ def app():
                                                 y_pred = model.predict(X_test)
                                                 y_pred_rescaled = y_pred 
 
-                                                st.subheader("Sales Recommendations")
+                                                st.subheader("Collections Recommendations")
                                                 st.write(f"Model: {selected_model}")
                                                 st.write("""
-                                                    Recommendation:  The Random Forest model is sensitive to fluctuations in sales, 
+                                                    Recommendation:  The Random Forest model is sensitive to fluctuations in Collections, 
                                                     which means it captures potential surges in demand or downturns. Based on this model, 
-                                                    you might want to keep a buffer stock to accommodate unexpected sales increases. 
+                                                    you might want to keep a buffer stock to accommodate unexpected Collections increases. 
                                                     Consider promotions during predicted high-demand periods to maximize revenue.
                                                 """)
 
                                             elif selected_model == "ARIMA":
-                                                y_train_series = dataset.set_index(date_column)['Sales']  # Set the date column as index for time series
+                                                y_train_series = dataset.set_index(date_column)['Collections']  # Set the date column as index for time series
                                                 arima_model = ARIMA(y_train_series, order=(5, 1, 0))
                                                 model = arima_model.fit()  # Fitting the model
                                                 y_pred = model.forecast(steps=len(X_test)) 
-                                                y_pred_rescaled = y_pred  # Assuming ARIMA predicts in the original scale of sales
+                                                y_pred_rescaled = y_pred  # Assuming ARIMA predicts in the original scale of Collections
 
-                                                st.subheader("Sales Recommendations")
+                                                st.subheader("Collections Recommendations")
                                                 st.write(f"Model: {selected_model}")
                                                 st.write("""
-                                                    Recommendation:  ARIMA detects seasonal trends and cyclical patterns in your sales data. 
-                                                    If the forecast predicts sales growth in certain months, consider ramping up production or 
-                                                    inventory. Conversely, if sales are expected to dip, adjust marketing and sales strategies 
+                                                    Recommendation:  ARIMA detects seasonal trends and cyclical patterns in your Collections data. 
+                                                    If the forecast predicts Collections growth in certain months, consider ramping up production or 
+                                                    inventory. Conversely, if Collections are expected to dip, adjust marketing and Collections strategies 
                                                     to counteract the decline.
                                                 """)
                             
                                             elif selected_model == "LSTM (Long-Short-Term-Memory)":
                                                 # LSTM model for time series forecasting
                                                 scaler = MinMaxScaler(feature_range=(0, 1))
-                                                scaled_data = scaler.fit_transform(dataset[['Sales']].values)
+                                                scaled_data = scaler.fit_transform(dataset[['Collections']].values)
 
                                                 time_steps = 10  # Adjust as needed
                                                 X, y = [], []
@@ -696,13 +696,13 @@ def app():
                                                 early_stop = EarlyStopping(monitor='loss', patience=2, restore_best_weights=True)
 
                                                 # LSTM specific recommendation
-                                                st.subheader("Sales Recommendations")
+                                                st.subheader("Collections Recommendations")
                                                 st.write(f"Model: {selected_model}")
                                                 st.write("""
-                                                        Recommendation:  LSTM is great for capturing longer-term dependencies in your sales data. 
+                                                        Recommendation:  LSTM is great for capturing longer-term dependencies in your Collections data. 
                                                         This model can detect long-range patterns, such as yearly seasonality. Based on this, 
-                                                        it's recommended to optimize both short-term and long-term sales strategies. 
-                                                        For example, if sales are expected to increase over several months, consider promotional 
+                                                        it's recommended to optimize both short-term and long-term Collections strategies. 
+                                                        For example, if Collections are expected to increase over several months, consider promotional 
                                                         events or product launches.
                                                 """)
                                     
@@ -714,9 +714,9 @@ def app():
                                                 # Visualize prediction
                                                 fig = go.Figure(data=go.Scatter(x=y_test_rescaled_flat, y=y_pred_rescaled_flat, mode='markers'))
                                                 fig.update_layout(
-                                                    title="Predicted vs Actual Sales",
-                                                    xaxis_title="Actual Sales",
-                                                    yaxis_title="Predicted Sales"
+                                                    title="Predicted vs Actual Collections",
+                                                    xaxis_title="Actual Collections",
+                                                    yaxis_title="Predicted Collections"
                                                 )
                                                 st.plotly_chart(fig)
 
@@ -727,9 +727,9 @@ def app():
                                                     continue
 
                                             st.markdown("<br>" * 1, unsafe_allow_html=True)
-                                            st.subheader("Future Sales Forecast")
+                                            st.subheader("Future Collections Forecast")
                                             forecast_days = st.slider(f"Select days for future forecast for {name}", 1, 30, 7, key = f"forecast_days_{index}")
-                                            # Future Sales Forecast for LSTM
+                                            # Future Collections Forecast for LSTM
                                             if selected_model == "LSTM (Long-Short-Term-Memory)":
                                                 # Prepare for future prediction using the last available time window from the dataset
                                                 last_sequence = scaled_data[-time_steps:]  # Using the last `time_steps` rows
@@ -749,10 +749,10 @@ def app():
                                                 # Generate future dates
                                                 future_dates = pd.date_range(start=dataset[date_column].max(), periods=forecast_days + 1, freq='D')[1:]
 
-                                                # Create a DataFrame with the forecasted sales
-                                                forecast_df = pd.DataFrame({'Date': future_dates, 'Forecasted Sales': future_predictions_rescaled.flatten()})
+                                                # Create a DataFrame with the forecasted Collections
+                                                forecast_df = pd.DataFrame({'Date': future_dates, 'Forecasted Collections': future_predictions_rescaled.flatten()})
 
-                                                st.write("Forecasted Sales for the next few days:")
+                                                st.write("Forecasted Collections for the next few days:")
                                                 st.write(forecast_df)
 
                                             # Handle forecasting for Linear Regression, Random Forest, and ARIMA models
@@ -774,16 +774,16 @@ def app():
                                                 dataset[date_column] = pd.to_datetime(dataset[date_column])  # Ensure it's in datetime format
                                                 future_dates = pd.date_range(start=dataset[date_column].max(), periods=forecast_days + 1, freq='D')[1:]
 
-                                                # Create a DataFrame with the forecasted sales
-                                                forecast_df = pd.DataFrame({'Date': future_dates, 'Forecasted Sales': future_pred})
+                                                # Create a DataFrame with the forecasted Collections
+                                                forecast_df = pd.DataFrame({'Date': future_dates, 'Forecasted Collections': future_pred})
 
-                                                st.write("Forecasted Sales for the next few days:")
+                                                st.write("Forecasted Collections for the next few days:")
                                                 st.write(forecast_df)
                                                 st.markdown("<br>" * 1, unsafe_allow_html=True)
 
-                                            st.download_button(f"Download Forecast Data", forecast_df.to_csv(index=False), file_name="forecasted_sales_{name}.csv", key=f"download_{name}_{index}")
+                                            st.download_button(f"Download Forecast Data", forecast_df.to_csv(index=False), file_name="forecasted_Collections_{name}.csv", key=f"download_{name}_{index}")
                                 else:
-                                    st.error("Please add Sales column in your dataset for performing sales predictions.")
+                                    st.error("Please add Collections column in your dataset for performing Collections predictions.")
                                     continue
                         else: 
                             print("No datasets uploaded!")
@@ -791,13 +791,13 @@ def app():
 def show_about():
     st.title("About This App📉")
     st.markdown("<br>", unsafe_allow_html=True)
-    st.subheader("Sales Prediction Models:")
+    st.subheader("Collections Prediction Models:")
     st.write("""
         
-    In this application, we use a variety of machine learning models for sales predictions. Here's a breakdown of the models:
+    In this application, we use a variety of machine learning models for Collections predictions. Here's a breakdown of the models:
 
     1. **Linear Regression**:
-       - Assumes a linear relationship between features and sales.
+       - Assumes a linear relationship between features and Collections.
         
     2. **Random Forest**:
        - A robust ensemble model that aggregates results from multiple decision trees.
@@ -817,8 +817,8 @@ def show_about():
     This app also provides inventory optimization using machine learning models. Here’s an overview of the models used:
 
     1. **Random Forest for Inventory Optimization**:
-       - Uses a machine learning approach to forecast sales for a specified lead time.
-       - Helps in calculating reorder points by considering historical sales data and variability.
+       - Uses a machine learning approach to forecast Collections for a specified lead time.
+       - Helps in calculating reorder points by considering historical Collections data and variability.
        - Safety Stock Level: Accounts for variability in demand to ensure stock is sufficient.
 
     2. **ARIMA for Inventory Optimization**:
@@ -849,7 +849,7 @@ def show_about():
 def show_ask_question():
     st.title("Ask a Question")
     category = st.selectbox("Select Category of Your Question", 
-                            ["General Inquiry", "Sales Prediction Models", "Inventory Optimization", "User Account", "Technical Support"])
+                            ["General Inquiry", "Collections Prediction Models", "Inventory Optimization", "User Account", "Technical Support"])
     question = st.text_area("Ask your question here:")
     user_email = st.text_input("Your Email (optional, if you want a direct response):")
 
@@ -873,9 +873,9 @@ def show_ask_question():
     st.markdown("<br><br>", unsafe_allow_html=True)
     st.subheader("Frequently Asked Questions")
     st.write("""
-    **Q: What models are used in the sales prediction section?**
+    **Q: What models are used in the Collections prediction section?**
     """)
-    st.write("A: We use Linear Regression, Random Forest, ARIMA, and LSTM for sales predictions.")
+    st.write("A: We use Linear Regression, Random Forest, ARIMA, and LSTM for Collections predictions.")
     
     st.write("**Q: How do I reset my password?**")
     st.write("A: Use the 'Forgot Password' option on the login page to reset your password.")
@@ -902,7 +902,7 @@ def show_ask_question():
 def show_feedback():
     st.title("We Value Your Feedback")
     st.subheader("Rate Your Experience")
-    st.write("How would you rate your experience with our Sales Predictions App?")
+    st.write("How would you rate your experience with our Collections Predictions App?")
     
 
     if 'rating' not in st.session_state:
