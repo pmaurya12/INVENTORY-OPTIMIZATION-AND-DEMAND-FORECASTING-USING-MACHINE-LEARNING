@@ -342,9 +342,9 @@ def app():
     external_factors_df = pd.DataFrame(data)
     external_factors_df['Date'] = pd.to_datetime(external_factors_df['Date'])
 
-    customer_data = {
-    'Customer ID': [1, 2, 3, 4, 5],
-    'Customer Name': ['Alice', 'Bob', 'Charlie', 'David', 'Eva'],
+    Patient_data = {
+    'Patient ID': [1, 2, 3, 4, 5],
+    'Patient Name': ['Alice', 'Bob', 'Charlie', 'David', 'Eva'],
     'Age': [28, 34, 22, 45, 30],
     'Gender': ['Female', 'Male', 'Male', 'Male', 'Female'],
     'Location': ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix'],
@@ -355,7 +355,7 @@ def app():
     ],
     'Spending Habit': ['Medium', 'High', 'Low', 'Medium', 'High']
     }
-    customer_info_df = pd.DataFrame(customer_data)
+    Patient_info_df = pd.DataFrame(Patient_data)
 
     button_label = "Hide datasets" if st.session_state.show_data else "Show datasets"
 
@@ -371,9 +371,9 @@ def app():
             st.dataframe(external_factors_df)
 
         with col2:
-            st.write("### Customer Info Dataset")
-            st.write("Edit the Customer Info dataset as needed and use it for predictions.")
-            edited_customer_info_df = st.data_editor(customer_info_df, 
+            st.write("### Patient Info Dataset")
+            st.write("Edit the Patient Info dataset as needed and use it for predictions.")
+            edited_Patient_info_df = st.data_editor(Patient_info_df, 
                                            num_rows="dynamic", 
                                            use_container_width=True)
 
@@ -469,7 +469,7 @@ def app():
     
                             # Other Possible Terms Related to Inventory and Demand
                             'Dollars', 'dollars', 'Profit', 'profit', 'Rupees', 'rupees', 'Amount', 'amount', 'Demand', 'demand', 'DemandQuantity', 'demandquantity', 'Supply', 'supply', 'SalesVolume', 'salesvolume', 'MarketDemand', 'marketdemand',
-                            'SeasonalDemand', 'seasonaldemand', 'CustomerOrders', 'customerorders', 'OrderVolume', 'ordervolume',
+                            'SeasonalDemand', 'seasonaldemand', 'PatientOrders', 'Patientorders', 'OrderVolume', 'ordervolume',
                             'OrderDemand', 'orderdemand', 'SalesTarget', 'salestarget', 'SalesVolume', 'salesvolume', 'InventoryLevel', 'inventory_level', 'StockLevel', 'stock_level', 'Backlog', 'backlog',                 
                         ]
                         sales_column = next((col for col in possible_sales_columns if col in dataset.columns), None)
