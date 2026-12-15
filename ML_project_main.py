@@ -243,7 +243,7 @@ def app():
     st.image(r"logo2.png", width=100)
     st.header("Welcome to the Web Application")
     st.image(r"banner3.jpeg", use_column_width=True)
-    st.title("Demand Forecasting & Inventory Optimization📈")
+    st.title("Blood Inventory Optimization & Demand Forecasting 📈")
 
     
     # 2. Provide a default dataset (Holidays)
